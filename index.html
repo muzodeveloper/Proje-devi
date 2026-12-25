@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrendRoad | Online Alışveriş</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <header>
+  <h1>TrendRoad</h1>
+  <div class="arama-kutu">
+    <i class="bi bi-search"></i>
+    <input type="search" id="arama" placeholder="Ürün ara">
+  </div>
+  <button id="girisBtn"><i class="bi bi-person-circle"></i> <span id="girisYazi">Giriş yap</span></button>
+  <button id="temaBtn"><i class="bi bi-moon-stars"></i> <span id="temaYazi">Koyu mod</span></button>
+  <button id="sepetBtn"><i class="bi bi-cart3"></i> Sepetim (<span id="sepetSayi">0</span>)</button>
+</header>
+
+  <main>
+    <section class="dashboard">
+  <div class="kutu"><i class="bi bi-box-seam"></i><span id="dGosterilen">0</span>Gösterilen ürün</div>
+  <div class="kutu"><i class="bi bi-graph-up"></i><span id="dOrtalama">0</span>Ortalama fiyat</div>
+  <div class="kutu"><i class="bi bi-cart-check"></i><span id="dSepetAdet">0</span>Sepetteki ürün</div>
+  <div class="kutu"><i class="bi bi-wallet2"></i><span id="dSepetTutar">0</span>Sepet tutarı</div>
+</section>
+
+    <section class="filtre-alani">
+      <div class="siralama-alani">
+        <label for="siralama">Sırala:</label>
+        <select id="siralama">
+          <option value="varsayilan">Önerilen</option>
+          <option value="artan">Fiyat: Düşükten yükseğe</option>
+          <option value="azalan">Fiyat: Yüksekten düşüğe</option>
+          <option value="ad">Ada göre (A-Z)</option>
+        </select>
+      </div>
+      <div class="kategoriler" id="kategoriler"></div>
+    </section>
+
+    <h2 class="baslik">Ürünler</h2>
+    <div id="urunler"></div>
+  </main>
+
+  <footer>
+    <p><strong>TrendRoad</strong>: İleri Ağ Teknolojileri dersi proje ödevi</p>
+    <p>Hazırlayan: Muzaffer Ege Göldüzü · İnternet ve Ağ Teknolojileri · İstanbul Nişantaşı Üniversitesi MYO</p>
+    <p>HTML5, CSS3 ve JavaScript ile geliştirildi.</p>
+  </footer>
+
+  <dialog id="hesapDlg">
+    <div class="sekmeler">
+      <button type="button" id="sekGiris" class="sekme aktif">Giriş yap</button>
+      <button type="button" id="sekKayit" class="sekme">Kayıt ol</button>
+    </div>
+    <form id="hesapForm" novalidate>
+      <label id="adSatir" hidden>Ad Soyad
+        <input id="hAd" type="text" autocomplete="name">
+      </label>
+      <label>E-posta
+        <input id="hMail" type="email" autocomplete="email">
+      </label>
+      <label>Şifre
+        <input id="hSifre" type="password" autocomplete="current-password">
+      </label>
+      <p id="hHata" class="hata" role="alert"></p>
+      <div class="sepet-alt">
+        <button type="button" id="hKapat">Vazgeç</button>
+        <button type="submit" id="hGonder">Giriş yap</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ayarDlg">
+    <h2>Hesap ayarları</h2>
+    <div class="sekmeler">
+      <button type="button" id="sekProfil" class="sekme aktif">Profil</button>
+      <button type="button" id="sekSifre" class="sekme">Şifre</button>
+      <button type="button" id="sekSiparis" class="sekme">Siparişler</button>
+    </div>
+
+    <form id="profilForm" class="ayar-form" novalidate>
+      <p class="ayar-mail">E-posta: <strong id="aMail"></strong></p>
+      <label>Ad Soyad
+        <input id="aAd" type="text" autocomplete="name">
+      </label>
+      <p id="aProfilMsj" class="hata" role="alert"></p>
+      <button type="submit" class="kaydet">Kaydet</button>
+    </form>
+
+    <form id="sifreForm" class="ayar-form" hidden novalidate>
+      <label>Mevcut şifre
+        <input id="aEski" type="password" autocomplete="current-password">
+      </label>
+      <label>Yeni şifre
+        <input id="aYeni" type="password" autocomplete="new-password">
+      </label>
+      <p id="aSifreMsj" class="hata" role="alert"></p>
+      <button type="submit" class="kaydet">Şifreyi değiştir</button>
+    </form>
+
+    <div id="siparisAlan" hidden>
+  <p id="siparisOzet" class="ayar-mail"></p>
+  <div id="siparisListe"></div>
+</div>
+
+    <div class="ayar-alt">
+      <button type="button" id="aCikis">Çıkış yap</button>
+      <button type="button" id="aSil" class="tehlike">Hesabı sil</button>
+      <button type="button" id="aKapat">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="sepetDlg">
+    <h2>Sepetim</h2>
+    <div id="sepetListe"></div>
+    <p class="sepet-toplam">Toplam: <strong id="sepetToplam">0,00 TL</strong></p>
+    <div class="sepet-alt">
+      <button id="sepetTemizle">Sepeti boşalt</button>
+      <button id="sepetKapat">Kapat</button>
+      <button id="sepetOde">Satın al</button>
+    </div>
+  </dialog>
+
+
+  <dialog id="odemeDlg">
+  <h2>Ödeme</h2>
+
+  <form id="odemeForm" novalidate>
+    <div id="odemeOzet" class="odeme-ozet"></div>
+
+    <label>Teslimat adresi
+      <textarea id="oAdres" rows="2"></textarea>
+    </label>
+    <label>Kart üzerindeki ad
+      <input id="oKartAd" type="text" autocomplete="cc-name">
+    </label>
+    <label>Kart numarası
+      <input id="oKartNo" type="text" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="cc-number">
+    </label>
+    <div class="iki-sutun">
+      <label>Son kullanma (AA/YY)
+        <input id="oSkt" type="text" inputmode="numeric" maxlength="5" placeholder="08/28" autocomplete="cc-exp">
+      </label>
+      <label>CVV
+        <input id="oCvv" type="password" inputmode="numeric" maxlength="3" placeholder="123" autocomplete="cc-csc">
+      </label>
+    </div>
+
+    <p class="demo-not">Bu bir demo ödemedir. Gerçek kart bilgisi girmeyin. Test için 4242 4242 4242 4242 kullanabilirsiniz.</p>
+    <p id="oHata" class="hata" role="alert"></p>
+
+    <div class="sepet-alt">
+      <button type="button" id="oVazgec">Vazgeç</button>
+      <button type="submit" id="oOde">Ödemeyi tamamla</button>
+    </div>
+  </form>
+
+  <div id="oBasari" hidden>
+    <h3>Siparişiniz alındı 🎉</h3>
+    <p>Sipariş numaranız: <strong id="oSiparisNo"></strong></p>
+    <p id="oBasariTutar"></p>
+    <button type="button" id="oTamam" class="kaydet">Alışverişe devam et</button>
+  </div>
+  </dialog>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
